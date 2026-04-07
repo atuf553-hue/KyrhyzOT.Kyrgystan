@@ -1,0 +1,17 @@
+<svg width="600" height="420" viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Уголь">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a3148"/>
+      <stop offset="100%" stop-color="#181d2c"/>
+    </linearGradient>
+    <linearGradient id="pile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a4259"/>
+      <stop offset="100%" stop-color="#111622"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#sky)"/>
+  <ellipse cx="300" cy="362" rx="250" ry="58" fill="#0d111b"/>
+  <path d="M110 340l80-130 110 20 65-55 90 160z" fill="url(#pile)"/>
+  <path d="M160 320l55-80 45 12-45 68zM260 300l38-50 42 10-35 47zM340 280l35-38 35 55-40 9z" fill="#687086" opacity=".42"/>
+  <text x="32" y="54" fill="#f8fafc" font-size="34" font-family="Unbounded, Arial, sans-serif" font-weight="700">Уголь</text>
+</svg>

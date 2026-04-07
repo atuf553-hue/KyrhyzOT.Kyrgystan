@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Доставка и оплата | КыргызОт{% endblock %}
+{% block meta_desc %}<meta name="description" content="Условия доставки топлива по Кыргызстану: сроки, оплата, самовывоз. КыргызОт.">{% endblock %}
+
+{% block content %}
+<div class="client-page active">
+    <div class="section-wrap">
+        <nav class="breadcrumbs"><a href="{% url 'home' %}">Главная</a><span class="bc-sep">/</span><span class="bc-current">Доставка</span></nav>
+        <div class="sec-head"><div class="sec-title">🚚 Доставка и оплата</div></div>
+        <div class="article-body js-reveal">
+            <h2 class="article-h2">Сроки</h2>
+            <p>В типичных случаях — <strong>1–3 рабочих дня</strong> после подтверждения заказа менеджером. В пик сезона срок может сдвигаться — предупреждаем заранее.</p>
+            <h2 class="article-h2">Зона доставки</h2>
+            <p>Все области: Чуйская, Ошская, Джалал-Абадская, Нарынская, Иссык-Кульская, Таласская, Баткенская. Точный адрес указывается при оформлении.</p>
+            <h2 class="article-h2">Оплата</h2>
+            <ul class="article-list">
+                <li>Наличные курьеру или на точке выдачи</li>
+                <li>Перевод на карту / банк — по договорённости с менеджером</li>
+                <li>Для юрлиц — возможен счёт (уточняйте при заказе)</li>
+            </ul>
+            <h2 class="article-h2">Самовывоз</h2>
+            <p>Самовывоз возможен с офиса в <strong>г. Нарын</strong> — адрес уточняйте в <a href="{% url 'contacts' %}">контактах</a>.</p>
+            <div class="hero-cta" style="margin-top:24px;">
+                <a class="btn-primary" href="{% url 'cart' %}">Оформить заказ</a>
+                <a class="btn-outline" href="{% url 'order_lookup' %}">Статус заказа</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

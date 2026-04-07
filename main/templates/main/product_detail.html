@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} | КыргызОт{% endblock %}
+{% block meta_desc %}<meta name="description" content="{{ product.name }} — {{ product.price }} сом за {{ product.unit }}. {{ product.get_category_display }} с доставкой по Кыргызстану.">{% endblock %}
+
+{% block content %}
+<div class="client-page active">
+    <div class="section-wrap">
+        <nav class="breadcrumbs" aria-label="Навигация">
+            <a href="{% url 'home' %}">Главная</a>
+            <span class="bc-sep">/</span>
+            <a href="{% url 'catalog' %}">Каталог</a>
+            <span class="bc-sep">/</span>
+            <span class="bc-current">{{ product.name }}</span>
+        </nav>
+
+        <div class="product-detail js-reveal">
+            <div class="pd-visual">
+                {% if product.category == 'coal' %}
+                <img src="{% static 'img/coal.svg' %}" alt="">
+                {% elif product.category == 'wood' %}
+                <img src="{% static 'img/wood.svg' %}" alt="">
+                {% else %}
+                <img src="{% static 'img/briket.svg' %}" alt="">
+                {% endif %}
+            </div>
+            <div class="pd-info">
+                <div class="prod-cat">{{ product.get_category_display }}</div>
+                <h1 class="pd-title">{{ product.name }}</h1>
+                <div class="pd-price">{{ product.price }} <span class="pd-currency">сом</span> <span class="pd-unit">/ {{ product.unit }}</span></div>
+                <div class="stock-line pd-stock">На складе: <strong>{{ product.stock_quantity }}</strong></div>
+                {% if product.description %}
+                <div class="pd-desc">{{ product.description|linebreaks }}</div>
+                {% else %}
+                <p class="pd-desc muted">Полное описание появится после добавления в админке. Пока уточняйте характеристики у менеджера по телефону.</p>
+                {% endif %}
+                <form method="post" action="{% url 'add_to_cart' product.id %}" class="pd-actions">
+                    {% csrf_token %}
+                    <button class="btn-primary" type="submit">Добавить в корзину</button>
+                    <a class="btn-outline" href="{% url 'catalog' %}">← В каталог</a>
+                </form>
+            </div>
+        </div>
+
+        {% if related_products %}
+        <div class="pd-related js-reveal">
+            <div class="sec-head" style="margin-top:32px;"><div class="sec-title">Похожие товары</div></div>
+            <div class="products-grid">
+                {% for p in related_products %}
+                <div class="prod-card">
+                    <div class="prod-img">
+                        {% if p.category == 'coal' %}
+                        <img src="{% static 'img/coal.svg' %}" alt="" loading="lazy">
+                        {% elif p.category == 'wood' %}
+                        <img src="{% static 'img/wood.svg' %}" alt="" loading="lazy">
+                        {% else %}
+                        <img src="{% static 'img/briket.svg' %}" alt="" loading="lazy">
+                        {% endif %}
+                    </div>
+                    <div class="prod-cat">{{ p.get_category_display }}</div>
+                    <div class="prod-name">{{ p.name }}</div>
+                    <div class="prod-price">{{ p.price }} сом / {{ p.unit }}</div>
+                    <a class="btn-outline btn-block" href="{% url 'product_detail' p.id %}">Подробнее</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

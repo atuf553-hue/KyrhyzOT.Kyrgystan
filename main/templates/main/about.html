@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}О компании | КыргызОт{% endblock %}
+{% block meta_desc %}<meta name="description" content="КыргызОт — поставки угля, дров и брикетов по всему Кыргызстану. Офис в Нарыне, доставка по областям.">{% endblock %}
+
+{% block content %}
+<div class="client-page active">
+    <div class="section-wrap">
+        <nav class="breadcrumbs"><a href="{% url 'home' %}">Главная</a><span class="bc-sep">/</span><span class="bc-current">О компании</span></nav>
+        <div class="sec-head"><div class="sec-title">🏢 О компании «КыргызОт»</div></div>
+        <div class="article-body js-reveal">
+            <p>Мы специализируемся на поставках твёрдого топлива для домов, котельных и малого бизнеса. Работаем с проверенными поставщиками, контролируем вес и качество партий.</p>
+            <h2 class="article-h2">Наши ценности</h2>
+            <ul class="article-list">
+                <li><strong>Честный вес</strong> — взвешивание на сертифицированных весах.</li>
+                <li><strong>Пунктуальность</strong> — согласуем окно доставки и держим связь.</li>
+                <li><strong>Прозрачность</strong> — цены и состав заказа в корзине и в подтверждении.</li>
+            </ul>
+            <h2 class="article-h2">География</h2>
+            <p>Доставляем по всем 7 областям Кыргызстана. Сроки и стоимость зависят от объёма и удалённости — расчёт по телефону или WhatsApp.</p>
+            <div class="hero-cta" style="margin-top:24px;">
+                <a class="btn-primary" href="{% url 'catalog' %}">В каталог</a>
+                <a class="btn-outline" href="{% url 'contacts' %}">Контакты</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block title %}Админ панель | КыргызОт{% endblock %}
+
+{% block content %}
+<div class="client-page active dashboard-page">
+    <div class="section-wrap">
+        <div class="sec-head">
+            <div class="sec-title">📊 Админ панель и аналитика</div>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-top"><div class="stat-lbl">Всего заказов</div><div class="stat-ico">📦</div></div>
+                <div class="stat-val">{{ total_orders|default:0 }}</div>
+                <div class="stat-sub">Все статусы</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><div class="stat-lbl">Сделаны</div><div class="stat-ico">✅</div></div>
+                <div class="stat-val">{{ done_orders|default:0 }}</div>
+                <div class="stat-sub">Статус "Выполнен"</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><div class="stat-lbl">В доставке</div><div class="stat-ico">🚚</div></div>
+                <div class="stat-val">{{ delivery_orders|default:0 }}</div>
+                <div class="stat-sub">Статус "В доставке"</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><div class="stat-lbl">Отменены</div><div class="stat-ico">❌</div></div>
+                <div class="stat-val">{{ cancelled_orders|default:0 }}</div>
+                <div class="stat-sub">Статус "Отменен"</div>
+            </div>
+        </div>
+
+        <div class="chart-card" style="margin-bottom:20px;">
+            <div class="chart-title">Статистика по месяцам</div>
+            <div class="tbl-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Месяц</th>
+                            <th>Всего</th>
+                            <th>Сделаны</th>
+                            <th>В доставке</th>
+                            <th>Отменены</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in monthly_stats %}
+                        <tr>
+                            <td>{{ row.label }}</td>
+                            <td>{{ row.total }}</td>
+                            <td>{{ row.done }}</td>
+                            <td>{{ row.delivery }}</td>
+                            <td>{{ row.cancelled }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5">Пока нет заказов для аналитики.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-title">Последние заказы</div>
+            <div class="tbl-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Клиент</th>
+                            <th>Телефон</th>
+                            <th>Сумма</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                            <th>Дата</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in recent_orders %}
+                        <tr>
+                            <td>#{{ order.id }}</td>
+                            <td>{{ order.customer.full_name }}</td>
+                            <td>{{ order.customer.phone }}</td>
+                            <td>{{ order.total_amount }} сом</td>
+                            <td>
+                                {% if order.status == 'done' %}
+                                    <span class="status s-done">Выполнен</span>
+                                {% elif order.status == 'delivery' %}
+                                    <span class="status s-delivery">В доставке</span>
+                                {% elif order.status == 'cancelled' %}
+                                    <span class="status s-cancel">Отменен</span>
+                                {% elif order.status == 'processing' %}
+                                    <span class="status s-confirm">В обработке</span>
+                                {% else %}
+                                    <span class="status s-new">Новый</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="status-change">
+                                    <form method="post" action="{% url 'update_order_status' order.id %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="status" value="done">
+                                        <button class="sc-btn {% if order.status == 'done' %}actv{% endif %}" type="submit">Сделан</button>
+                                    </form>
+                                    <form method="post" action="{% url 'update_order_status' order.id %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="status" value="delivery">
+                                        <button class="sc-btn {% if order.status == 'delivery' %}actv{% endif %}" type="submit">Доставляется</button>
+                                    </form>
+                                    <form method="post" action="{% url 'update_order_status' order.id %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="status" value="cancelled">
+                                        <button class="sc-btn {% if order.status == 'cancelled' %}actv{% endif %}" type="submit">Отменен</button>
+                                    </form>
+                                </div>
+                            </td>
+                            <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7">Заказов пока нет.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

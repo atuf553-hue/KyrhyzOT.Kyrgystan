@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Контакты | КыргызОт{% endblock %}
+
+{% block content %}
+<div class="client-page active">
+    <div class="section-wrap">
+        <div class="sec-head js-reveal"><div class="sec-title">📞 Контакты</div></div>
+        <div class="contacts-grid js-reveal-stagger">
+            <div>
+                <div class="contact-card" style="margin-bottom:20px">
+                    <div class="contact-title">📍 Наши контакты</div>
+                    <div class="contact-row"><div class="contact-icon">📞</div><div><div class="contact-label">Телефон</div><div class="contact-val">+996 705 200 722</div></div></div>
+                    <div class="contact-row"><div class="contact-icon">📱</div><div><div class="contact-label">WhatsApp / Telegram</div><div class="contact-val"><a href="https://wa.me/996705200722" class="contact-link" target="_blank" rel="noopener">Написать в WhatsApp</a></div></div></div>
+                    <div class="contact-row"><div class="contact-icon">📧</div><div><div class="contact-label">Email</div><div class="contact-val">info@kyrgyzot.kg</div></div></div>
+                    <div class="contact-row"><div class="contact-icon">🏢</div><div><div class="contact-label">Адрес</div><div class="contact-val">г. Нарын, ул. Ленина, 69</div></div></div>
+                    <div class="contact-row"><div class="contact-icon">⏰</div><div><div class="contact-label">Режим работы</div><div class="contact-val">Пн-Вс 8:00-22:00</div></div></div>
+                </div>
+            </div>
+            <div>
+                <div class="contact-card">
+                    <div class="contact-title">🗺️ Области доставки</div>
+                    <div class="regions-list">
+                        <div class="region-tag">🏙️ Чуйская область</div>
+                        <div class="region-tag">🌾 Ошская область</div>
+                        <div class="region-tag">🌿 Джалал-Абадская область</div>
+                        <div class="region-tag">⛰️ Нарынская область</div>
+                        <div class="region-tag">🌊 Иссык-Кульская область</div>
+                        <div class="region-tag">🌄 Таласская область</div>
+                        <div class="region-tag">🏜️ Баткенская область</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="map-panel js-reveal">
+            <div class="sec-head" style="margin-top:24px;">
+                <div class="sec-title">📍 Мы на карте</div>
+            </div>
+            <div class="map-card">
+                <div class="map-head">
+                    <div class="contact-title" style="margin-bottom:0;">Офис КыргызОт</div>
+                    <div class="map-address">г. Нарын, ул. Ленина, 69</div>
+                </div>
+                <div class="map-wrap">
+                    <iframe
+                        title="Карта офиса КыргызОт"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=75.9850%2C41.4200%2C76.0100%2C41.4400&amp;layer=mapnik&amp;marker=41.4300%2C75.9970">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

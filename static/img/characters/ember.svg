@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" role="img" aria-label="-<15@  >3>=Q:">
+  <defs>
+    <linearGradient id="eb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="100" cy="200" rx="70" ry="12" fill="#cbd5e1" opacity=".5"/>
+  <circle cx="100" cy="95" r="55" fill="url(#eb)" filter="url(#glow)"/>
+  <ellipse cx="85" cy="88" rx="12" ry="18" fill="#fff" opacity=".35"/>
+  <circle cx="82" cy="82" r="8" fill="#fff"/>
+  <circle cx="118" cy="88" r="10" fill="#1e293b"/>
+  <circle cx="120" cy="86" r="4" fill="#fff"/>
+  <path d="M88 115 Q100 125 112 115" stroke="#7f1d1d" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M100 45 Q95 20 100 5 Q105 20 100 45" fill="#fbbf24" opacity=".9"/>
+</svg>

@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в админ панель</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=6">
+</head>
+<body>
+    <div class="section-wrap" style="max-width:520px;padding-top:60px;">
+        <div class="form-card">
+            <div class="form-title">🔐 Вход в админ панель</div>
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="contact-card flash-msg" style="margin-bottom:14px;padding:12px 14px;">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-row" style="grid-template-columns:1fr;">
+                    <div class="form-group">
+                        <label class="f-label">Логин</label>
+                        <input class="f-inp" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="f-label">Пароль</label>
+                        <input class="f-inp" name="password" type="password" required>
+                    </div>
+                </div>
+                <button class="submit-btn" type="submit">Войти</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

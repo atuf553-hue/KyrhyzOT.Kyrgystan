@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Каталог | КыргызОт{% endblock %}
+{% block meta_desc %}<meta name="description" content="Каталог угля, дров и брикетов по Кыргызстану. Поиск, фильтр по категории, цены в сомах.">{% endblock %}
+
+{% block content %}
+<div class="client-page active">
+    <div class="section-wrap">
+        <nav class="breadcrumbs"><a href="{% url 'home' %}">Главная</a><span class="bc-sep">/</span><span class="bc-current">Каталог</span></nav>
+        <div class="sec-head js-reveal">
+            <div class="sec-title">📦 Каталог товаров</div>
+        </div>
+
+        <form class="catalog-toolbar js-reveal" method="get" action="{% url 'catalog' %}">
+            <div class="catalog-search">
+                <label class="sr-only" for="cat-q">Поиск</label>
+                <span class="search-ico" aria-hidden="true">🔍</span>
+                <input id="cat-q" class="catalog-q" type="search" name="q" placeholder="Поиск по названию…" value="{{ search_q }}">
+            </div>
+            <div class="catalog-filters">
+                <label class="sr-only" for="cat-sort">Сортировка</label>
+                <select id="cat-sort" class="catalog-select" name="sort" onchange="this.form.submit()">
+                    <option value="name" {% if sort_by == 'name' %}selected{% endif %}>По названию</option>
+                    <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Цена ↑</option>
+                    <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Цена ↓</option>
+                </select>
+                <label class="sr-only" for="cat-cat">Категория</label>
+                <select id="cat-cat" class="catalog-select" name="cat" onchange="this.form.submit()">
+                    <option value="">Все категории</option>
+                    {% for val, label in category_choices %}
+                    <option value="{{ val }}" {% if filter_cat == val %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn-catalog-find">Найти</button>
+        </form>
+
+        <div class="products-grid js-reveal-stagger">
+            {% for product in products %}
+            <div class="prod-card">
+                <div class="prod-img">
+                    {% if product.category == 'coal' %}
+                    <img src="{% static 'img/coal.svg' %}" alt="{{ product.name }}" loading="lazy">
+                    {% elif product.category == 'wood' %}
+                    <img src="{% static 'img/wood.svg' %}" alt="{{ product.name }}" loading="lazy">
+                    {% else %}
+                    <img src="{% static 'img/briket.svg' %}" alt="{{ product.name }}" loading="lazy">
+                    {% endif %}
+                </div>
+                <div class="prod-cat">{{ product.get_category_display }}</div>
+                <div class="prod-name">{{ product.name }}</div>
+                <div class="prod-price">{{ product.price }} сом / {{ product.unit }}</div>
+                <div class="stock-line">Остаток: {{ product.stock_quantity }}</div>
+                <div class="card-actions">
+                    <a class="btn-outline btn-block" href="{% url 'product_detail' product.id %}">Подробнее</a>
+                    <form method="post" action="{% url 'add_to_cart' product.id %}" class="card-add-form">
+                        {% csrf_token %}
+                        <button class="btn-primary btn-block" type="submit">В корзину</button>
+                    </form>
+                </div>
+            </div>
+            {% empty %}
+            <div class="prod-card prod-card-empty">
+                <div class="prod-name">Ничего не найдено</div>
+                <div class="prod-desc">Измените поиск или сбросьте фильтры.</div>
+                <a class="btn-outline btn-block" href="{% url 'catalog' %}">Показать весь каталог</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

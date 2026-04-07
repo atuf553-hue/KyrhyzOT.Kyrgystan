@@ -1,0 +1,267 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}КыргызОт{% endblock %}</title>
+    {% block meta_desc %}<meta name="description" content="КыргызОт — уголь, дрова, брикеты с доставкой по Кыргызстану. Оформление заказа онлайн.">{% endblock %}
+    <link rel="icon" type="image/svg+xml" href="{% static 'img/logo-main.svg' %}?v=6">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=JetBrains+Mono:wght@400;600&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=6">
+</head>
+<body>
+    <div id="onboarding">
+        <div class="onb-bg"></div>
+        <div class="fire-anim">🔥</div>
+        <div class="onb-title">Кыргыз<span>От</span></div>
+        <p class="onb-sub">Сначала выберите вашу область и село</p>
+        <div class="onb-card">
+            <div class="onb-step active" id="onbStep1">
+                <div class="onb-label">Шаг 1 из 2</div>
+                <div class="onb-q">🗺️ Выберите вашу область</div>
+                <div class="region-grid" id="regionGrid"></div>
+                <button class="onb-btn" id="btnToStep2" disabled type="button">Далее</button>
+            </div>
+            <div class="onb-step" id="onbStep2">
+                <div class="onb-label">Шаг 2 из 2</div>
+                <div class="onb-q">🏘️ Выберите город или село</div>
+                <div class="sel-wrap">
+                    <select class="village-sel" id="villageSelect">
+                        <option value="">-- Выберите --</option>
+                    </select>
+                </div>
+                <button class="onb-btn" id="btnEnter" disabled type="button">Войти на сайт</button>
+            </div>
+            <div class="prog-dots">
+                <div class="dot active" id="d1"></div>
+                <div class="dot" id="d2"></div>
+            </div>
+        </div>
+        <button type="button" class="onb-skip" id="onbSkip">Пропустить</button>
+    </div>
+
+    <div id="clientSite" style="display:none;">
+        <header class="site-header">
+            <div class="logo">
+                <a href="{% url 'home' %}">
+                    <img class="logo-img" src="{% static 'img/logo-main.svg' %}?v=6" alt="KyrgyzOt">
+                    <span class="logo-mark">🔥</span>
+                    <span class="logo-text-wrap">
+                        <span class="logo-text">Кыргыз<span class="logo-accent">От</span></span>
+                        <span class="logo-sub">Топливо с доставкой</span>
+                    </span>
+                </a>
+            </div>
+            <nav class="site-nav" aria-label="Основное меню">
+                <a class="nav-link {% if active_page == 'home' %}active{% endif %}" href="{% url 'home' %}">🏠 Главная</a>
+                <a class="nav-link {% if active_page == 'catalog' %}active{% endif %}" href="{% url 'catalog' %}">📦 Каталог</a>
+                <a class="nav-link {% if active_page == 'about' %}active{% endif %}" href="{% url 'about' %}">ℹ️ О нас</a>
+                <a class="nav-link {% if active_page == 'delivery' %}active{% endif %}" href="{% url 'delivery' %}">🚚 Доставка</a>
+                <a class="nav-link {% if active_page == 'order' %}active{% endif %}" href="{% url 'order_lookup' %}">📋 Мой заказ</a>
+                <a class="nav-link {% if active_page == 'contacts' %}active{% endif %}" href="{% url 'contacts' %}">📞 Контакты</a>
+                {% if request.user.is_authenticated %}
+                <a class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">📊 Админ</a>
+                {% else %}
+                <a class="nav-link" href="{% url 'dashboard_login' %}">🔐 Вход</a>
+                {% endif %}
+            </nav>
+            <div class="header-right">
+                <div class="loc-pill" id="changeRegionBtn" title="Сменить регион">
+                    <span class="loc-dot"></span>
+                    <span id="headerLoc">Регион не выбран</span>
+                </div>
+                <a class="cart-fab" href="{% url 'cart' %}">
+                    🛒 <span class="cart-fab-txt">Корзина</span> <span class="cart-cnt">{{ cart_count|default:0 }}</span>
+                </a>
+                {% if request.user.is_authenticated %}
+                <a class="nav-link nav-logout" href="{% url 'dashboard_logout' %}">Выйти</a>
+                {% endif %}
+            </div>
+        </header>
+
+        {% if messages %}
+        <div class="section-wrap flash-wrap">
+            {% for message in messages %}
+            <div class="contact-card flash-msg">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+
+        <footer class="site-footer">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">Кыргыз<span class="footer-accent">От</span></div>
+                    <div class="footer-desc">Твёрдое топливо с доставкой по Кыргызстану. Оформление заказа на сайте и поддержка по телефону.</div>
+                </div>
+                <div>
+                    <div class="footer-col-title">Разделы</div>
+                    <a class="footer-link" href="{% url 'catalog' %}">Каталог</a>
+                    <a class="footer-link" href="{% url 'about' %}">О компании</a>
+                    <a class="footer-link" href="{% url 'delivery' %}">Доставка</a>
+                    <a class="footer-link" href="{% url 'order_lookup' %}">Статус заказа</a>
+                    <a class="footer-link" href="{% url 'cart' %}">Корзина</a>
+                    <a class="footer-link" href="{% url 'contacts' %}">Контакты</a>
+                </div>
+                <div>
+                    <div class="footer-col-title">Связь</div>
+                    <span class="footer-link">📞 +996 705 200 722</span>
+                    <span class="footer-link">📧 info@kyrgyzot.kg</span>
+                    <span class="footer-link">⏰ 8:00–22:00 ежедневно</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© {% now "Y" %} КыргызОт</span>
+                <span>Доставка по всем областям</span>
+            </div>
+        </footer>
+
+        <a class="fab-wa" href="https://wa.me/996705200722" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="Написать в WhatsApp">
+            <span class="fab-wa-ico" aria-hidden="true">💬</span>
+        </a>
+    </div>
+
+    <script>
+        const REGIONS = {
+            "Чуйская область": ["г. Бишкек", "г. Токмок", "г. Кант", "с. Сокулук", "с. Беловодское"],
+            "Ошская область": ["г. Ош", "г. Кара-Суу", "г. Узген", "с. Гульча", "с. Араван"],
+            "Джалал-Абадская область": ["г. Джалал-Абад", "г. Кочкор-Ата", "г. Таш-Кумыр", "с. Сузак", "с. Токтогул"],
+            "Нарынская область": ["г. Нарын", "с. Ат-Башы", "с. Кочкор", "с. Жумгал", "с. Чаек"],
+            "Иссык-Кульская область": ["г. Каракол", "г. Балыкчы", "г. Чолпон-Ата", "с. Тюп", "с. Бостери"],
+            "Таласская область": ["г. Талас", "с. Манас", "с. Бакай-Ата", "с. Кызыл-Адыр", "с. Покровка"],
+            "Баткенская область": ["г. Баткен", "г. Кызыл-Кыя", "г. Сулюкта", "с. Кадамжай", "с. Айдаркен"]
+        };
+
+        const STORAGE_REGION = "kyrgyzot_region";
+        const STORAGE_VILLAGE = "kyrgyzot_village";
+
+        const onboarding = document.getElementById("onboarding");
+        const clientSite = document.getElementById("clientSite");
+        const regionGrid = document.getElementById("regionGrid");
+        const villageSelect = document.getElementById("villageSelect");
+        const btnToStep2 = document.getElementById("btnToStep2");
+        const btnEnter = document.getElementById("btnEnter");
+        const headerLoc = document.getElementById("headerLoc");
+        const changeRegionBtn = document.getElementById("changeRegionBtn");
+        const onbStep1 = document.getElementById("onbStep1");
+        const onbStep2 = document.getElementById("onbStep2");
+        const d1 = document.getElementById("d1");
+        const d2 = document.getElementById("d2");
+        const onbSkip = document.getElementById("onbSkip");
+
+        let selectedRegion = "";
+        let selectedVillage = "";
+        try {
+            selectedRegion = localStorage.getItem(STORAGE_REGION) || "";
+            selectedVillage = localStorage.getItem(STORAGE_VILLAGE) || "";
+        } catch (e) {}
+
+        function setHeaderLocation() {
+            if (selectedRegion && selectedVillage) {
+                headerLoc.textContent = `${selectedRegion}, ${selectedVillage}`;
+            } else {
+                headerLoc.textContent = "Регион не выбран";
+            }
+        }
+
+        function renderRegions() {
+            regionGrid.innerHTML = "";
+            Object.keys(REGIONS).forEach((region) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "reg-btn" + (selectedRegion === region ? " sel" : "");
+                btn.textContent = region;
+                btn.addEventListener("click", () => {
+                    selectedRegion = region;
+                    selectedVillage = "";
+                    btnToStep2.disabled = false;
+                    renderRegions();
+                });
+                regionGrid.appendChild(btn);
+            });
+            btnToStep2.disabled = !selectedRegion;
+        }
+
+        function fillVillages() {
+            villageSelect.innerHTML = '<option value="">-- Выберите --</option>';
+            (REGIONS[selectedRegion] || []).forEach((village) => {
+                const option = document.createElement("option");
+                option.value = village;
+                option.textContent = village;
+                villageSelect.appendChild(option);
+            });
+            villageSelect.value = selectedVillage;
+            btnEnter.disabled = !selectedVillage;
+        }
+
+        function goStep2() {
+            onbStep1.classList.remove("active");
+            onbStep2.classList.add("active");
+            d1.classList.remove("active");
+            d2.classList.add("active");
+            fillVillages();
+        }
+
+        function enterSite() {
+            try {
+                localStorage.setItem(STORAGE_REGION, selectedRegion);
+                localStorage.setItem(STORAGE_VILLAGE, selectedVillage);
+            } catch (e) {}
+            setHeaderLocation();
+            onboarding.classList.add("hide");
+            setTimeout(() => {
+                onboarding.style.display = "none";
+                clientSite.style.display = "block";
+            }, 500);
+        }
+
+        function resetRegion() {
+            selectedRegion = "";
+            selectedVillage = "";
+            try {
+                localStorage.removeItem(STORAGE_REGION);
+                localStorage.removeItem(STORAGE_VILLAGE);
+            } catch (e) {}
+            setHeaderLocation();
+            onbStep2.classList.remove("active");
+            onbStep1.classList.add("active");
+            d2.classList.remove("active");
+            d1.classList.add("active");
+            renderRegions();
+            villageSelect.innerHTML = '<option value="">-- Выберите --</option>';
+            btnEnter.disabled = true;
+            onboarding.classList.remove("hide");
+            onboarding.style.display = "flex";
+            clientSite.style.display = "none";
+        }
+
+        btnToStep2.addEventListener("click", goStep2);
+        villageSelect.addEventListener("change", (e) => {
+            selectedVillage = e.target.value;
+            btnEnter.disabled = !selectedVillage;
+        });
+        btnEnter.addEventListener("click", enterSite);
+        changeRegionBtn.addEventListener("click", resetRegion);
+        if (onbSkip) {
+            onbSkip.addEventListener("click", () => {
+                onboarding.classList.add("hide");
+                setTimeout(() => {
+                    onboarding.style.display = "none";
+                    clientSite.style.display = "block";
+                }, 450);
+            });
+        }
+
+        renderRegions();
+        setHeaderLocation();
+        if (selectedRegion && selectedVillage) {
+            onboarding.style.display = "none";
+            clientSite.style.display = "block";
+        }
+
+    </script>
+    <script src="{% static 'js/sections.js' %}?v=1" defer></script>
+</body>
+</html>

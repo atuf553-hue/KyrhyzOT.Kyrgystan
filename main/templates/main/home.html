@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Главная | КыргызОт{% endblock %}
+{% block meta_desc %}<meta name="description" content="КыргызОт — твёрдое топливо с доставкой по всем областям Кыргызстана. Уголь, дрова, брикеты. Оформление заказа онлайн.">{% endblock %}
+
+{% block content %}
+<div class="client-page active">
+    <div class="hero hero--animated">
+        <div class="hero-text">
+            <h1>Тепло в каждый<br><span>дом Кыргызстана</span></h1>
+            <p>Уголь, дрова и брикеты с быстрой доставкой. Надёжные поставки, честные цены, точный вес.</p>
+            <div class="hero-badges">
+                <div class="badge hot">🏆 Качественное топливо</div>
+                <div class="badge">🚚 Доставка 1–3 дня</div>
+                <div class="badge">⚖️ Точный вес</div>
+                <div class="badge">🛡️ Гарантия</div>
+            </div>
+            <div class="hero-cta">
+                <a class="btn-primary" href="{% url 'catalog' %}">Выбрать топливо</a>
+                <a class="btn-outline" href="{% url 'contacts' %}">Связаться с нами</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <img src="{% static 'img/logo-main.svg' %}?v=6" alt="КыргызОт">
+        </div>
+    </div>
+
+    <div class="stats-strip js-reveal-stagger">
+        <div class="stat-item"><span class="stat-num">{{ home_stats.products_count|default:0 }}+</span><span class="stat-lbl">позиций в каталоге</span></div>
+        <div class="stat-item"><span class="stat-num">{{ home_stats.regions_count }}</span><span class="stat-lbl">областей доставки</span></div>
+        <div class="stat-item"><span class="stat-num">{{ home_stats.orders_count|default:0 }}</span><span class="stat-lbl">оформленных заказов</span></div>
+        <div class="stat-item"><span class="stat-num">{{ home_stats.support_hours }}</span><span class="stat-lbl">часы поддержки</span></div>
+    </div>
+
+    <div class="quick-actions js-reveal-stagger">
+        <a class="qa-card" href="{% url 'catalog' %}">
+            <span class="qa-ico">📦</span>
+            <span class="qa-t">Каталог</span>
+            <span class="qa-d">Поиск и фильтры по категориям</span>
+        </a>
+        <a class="qa-card" href="{% url 'delivery' %}">
+            <span class="qa-ico">🚚</span>
+            <span class="qa-t">Доставка</span>
+            <span class="qa-d">Сроки, оплата, зона</span>
+        </a>
+        <a class="qa-card" href="{% url 'cart' %}">
+            <span class="qa-ico">🛒</span>
+            <span class="qa-t">Корзина</span>
+            <span class="qa-d">Оформление заказа онлайн</span>
+        </a>
+        <a class="qa-card" href="{% url 'order_lookup' %}">
+            <span class="qa-ico">📋</span>
+            <span class="qa-t">Мой заказ</span>
+            <span class="qa-d">Статус по номеру и телефону</span>
+        </a>
+        <a class="qa-card" href="{% url 'about' %}">
+            <span class="qa-ico">ℹ️</span>
+            <span class="qa-t">О компании</span>
+            <span class="qa-d">Кто мы и как работаем</span>
+        </a>
+        <a class="qa-card" href="{% url 'contacts' %}">
+            <span class="qa-ico">📞</span>
+            <span class="qa-t">Контакты</span>
+            <span class="qa-d">Карта, WhatsApp, режим</span>
+        </a>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-wrap how-section">
+        <div class="sec-head js-reveal"><div class="sec-title">⚙️ Как мы работаем</div></div>
+        <div class="how-steps js-reveal-stagger">
+            <div class="how-step"><span class="how-n">1</span><div class="how-t">Выбор в каталоге</div><div class="how-d">Фильтр, цена, остаток на складе</div></div>
+            <div class="how-step"><span class="how-n">2</span><div class="how-t">Корзина и данные</div><div class="how-d">ФИО, телефон, адрес доставки</div></div>
+            <div class="how-step"><span class="how-n">3</span><div class="how-t">Подтверждение</div><div class="how-d">Менеджер перезвонит и согласует детали</div></div>
+            <div class="how-step"><span class="how-n">4</span><div class="how-t">Доставка</div><div class="how-d">Отслеживание в разделе «Мой заказ»</div></div>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="features-grid js-reveal-stagger">
+            <div class="feat-card"><div class="feat-icon">🚚</div><div class="feat-title">Быстрая доставка</div><div class="feat-desc">По всем областям Кыргызстана за 1–3 рабочих дня</div></div>
+            <div class="feat-card"><div class="feat-icon">⚖️</div><div class="feat-title">Точный вес</div><div class="feat-desc">Взвешивание на сертифицированных весах</div></div>
+            <div class="feat-card"><div class="feat-icon">🛡️</div><div class="feat-title">Гарантия качества</div><div class="feat-desc">Проверенные поставщики и контроль партий</div></div>
+            <div class="feat-card"><div class="feat-icon">📞</div><div class="feat-title">Поддержка</div><div class="feat-desc">Менеджеры на связи в рабочее время</div></div>
+        </div>
+    </div>
+
+    <div class="section-wrap reviews-section">
+        <div class="sec-head js-reveal"><div class="sec-title">💬 Отзывы клиентов</div></div>
+        <div class="reviews-grid js-reveal-stagger">
+            <div class="review-card"><p class="review-text">«Заказывали уголь в Нарын — привезли в срок, вес сошёлся.»</p><div class="review-author">— Айбек, частный дом</div></div>
+            <div class="review-card"><p class="review-text">«Удобно оформить на сайте, менеджер уточнил адрес по телефону.»</p><div class="review-author">— Гульнара, Токмок</div></div>
+            <div class="review-card"><p class="review-text">«Брикеты для котельной — качество нормальное, повторим заказ.»</p><div class="review-author">— ООО «Тепло»</div></div>
+        </div>
+    </div>
+
+    <div class="cta-band js-reveal">
+        <div class="cta-inner">
+            <div class="cta-text"><strong>Нужна консультация?</strong> Напишите в WhatsApp или позвоните — подскажем по топливу и доставке.</div>
+            <div class="cta-btns">
+                <a class="btn-primary" href="https://wa.me/996705200722" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="btn-outline cta-light" href="{% url 'contacts' %}">Контакты</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-wrap faq-section">
+        <div class="sec-head js-reveal"><div class="sec-title">❓ Частые вопросы</div></div>
+        <div class="faq-list js-reveal-stagger">
+            <details class="faq-item">
+                <summary>Как оформить заказ?</summary>
+                <p>Зайдите в каталог, добавьте товары в корзину, укажите ФИО, телефон и адрес — после отправки с вами свяжется менеджер.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Как узнать статус заказа?</summary>
+                <p>Раздел «Мой заказ» — введите номер заказа и телефон, который указывали при оформлении.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Куда доставляете?</summary>
+                <p>Работаем по всем областям Кыргызстана. Подробности — на странице <a href="{% url 'delivery' %}">Доставка</a>.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Есть ли страница товара?</summary>
+                <p>Да — в каталоге нажмите «Подробнее», чтобы прочитать описание и добавить в корзину.</p>
+            </details>
+        </div>
+    </div>
+</div>
+{% endblock %}

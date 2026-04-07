@@ -1,0 +1,18 @@
+<svg width="600" height="420" viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Брикеты">
+  <defs>
+    <linearGradient id="bgb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b2234"/>
+      <stop offset="100%" stop-color="#1a1422"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#bgb)"/>
+  <g transform="translate(120,90)">
+    <rect x="0" y="0" width="130" height="230" rx="24" fill="#9f6235"/>
+    <rect x="160" y="0" width="130" height="230" rx="24" fill="#b57440"/>
+    <rect x="320" y="0" width="130" height="230" rx="24" fill="#cb8750"/>
+    <circle cx="65" cy="114" r="30" fill="#7f4925"/>
+    <circle cx="225" cy="114" r="30" fill="#93552c"/>
+    <circle cx="385" cy="114" r="30" fill="#a76636"/>
+  </g>
+  <text x="32" y="54" fill="#fdf2f8" font-size="34" font-family="Unbounded, Arial, sans-serif" font-weight="700">Брикеты</text>
+</svg>

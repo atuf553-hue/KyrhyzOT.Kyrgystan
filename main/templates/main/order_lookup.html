@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Статус заказа | КыргызОт{% endblock %}
+
+{% block content %}
+<div class="client-page active">
+    <div class="section-wrap">
+        <div class="sec-head js-reveal">
+            <div class="sec-title">📋 Статус заказа</div>
+        </div>
+        <div class="js-reveal">
+        <p class="lead-text">Введите номер заказа и телефон из оформления — покажем статус и состав.</p>
+
+        <div class="form-card lookup-form-card" style="max-width:560px;">
+            <div class="form-title">Найти заказ</div>
+            {% if lookup_error %}
+            <div class="lookup-alert">{{ lookup_error }}</div>
+            {% endif %}
+            <form method="post" action="{% url 'order_lookup' %}">
+                {% csrf_token %}
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="f-label">Номер заказа *</label>
+                        <input class="f-inp" name="order_id" type="number" min="1" placeholder="Например, 5" required
+                            value="{{ request.POST.order_id|default:'' }}">
+                    </div>
+                    <div class="form-group">
+                        <label class="f-label">Телефон *</label>
+                        <input class="f-inp" name="phone" type="tel" placeholder="+996 700 000 000" required
+                            value="{{ request.POST.phone|default:'' }}">
+                    </div>
+                </div>
+                <button class="submit-btn" type="submit">Показать заказ</button>
+            </form>
+        </div>
+        </div>
+
+        {% if order %}
+        <div class="form-card order-result-card js-reveal" style="max-width:560px;margin-top:24px;">
+            <div class="form-title">Заказ #{{ order.id }}</div>
+            <div class="order-meta">
+                <div><span class="om-lbl">Статус</span>
+                    <span class="status-pill st-{{ order.status }}">{{ order.get_status_display }}</span>
+                </div>
+                <div><span class="om-lbl">Дата</span> {{ order.created_at|date:"d.m.Y H:i" }}</div>
+                <div><span class="om-lbl">Сумма</span> <strong>{{ order.total_amount }} сом</strong></div>
+            </div>
+            <div class="od-items od-items-light">
+                {% for line in order.items.all %}
+                <div class="od-item-row">
+                    <span>{{ line.product.name }} × {{ line.quantity }}</span>
+                    <span>{{ line.line_total }} сом</span>
+                </div>
+                {% endfor %}
+            </div>
+            <p class="hint-text">Вопросы по доставке — <a href="{% url 'contacts' %}">контакты</a>.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
