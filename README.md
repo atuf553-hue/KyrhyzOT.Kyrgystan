@@ -1,0 +1,1 @@
+# KyrhyzOT.Kyrgystan
